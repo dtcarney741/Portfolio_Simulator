@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace PortfolioBacktester
+namespace PortfolioSimulator
 {
     internal static class Program
     {
@@ -16,7 +16,7 @@ namespace PortfolioBacktester
             {
                 MessageBox.Show(
                     "An unexpected error occurred.\n\n" + e.Exception.Message,
-                    "Portfolio Backtester",
+                    "Portfolio Simulator",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             };

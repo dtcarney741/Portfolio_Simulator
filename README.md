@@ -1,8 +1,8 @@
-# Portfolio Backtester
+# Portfolio Simulator
 
-<img src="app.png" width="72" alt="Portfolio Backtester icon">
+<img src="app.png" width="72" alt="Portfolio Simulator icon">
 
-![Portfolio Backtester screenshot](screenshot.png)
+![Portfolio Simulator screenshot](screenshot.png)
 
 A small, self-contained Windows desktop tool for comparing historical portfolio performance.
 
@@ -15,7 +15,7 @@ A small, self-contained Windows desktop tool for comparing historical portfolio 
 
 ## Start the app
 
-Double-click **PortfolioBacktester.exe**.
+Double-click **PortfolioSimulator.exe**.
 
 No Python, Node, or installer is required. The app uses the installed .NET Framework included with Windows. An internet connection is needed the first time a ticker is loaded; prices are then cached locally for 12 hours.
 
@@ -65,10 +65,12 @@ The model does not include taxes, trading commissions, bid/ask spreads, fund exp
 Portfolios and scenarios are stored locally in:
 
 ```text
-%APPDATA%\PortfolioBacktester\data.json
+%APPDATA%\PortfolioSimulator\data.json
 ```
 
 Price history is cached in the same folder under `cache`. Deleting `data.json` resets the app to its sample portfolios and scenarios.
+
+That file is private. `data.json`, the `data.json.bak` backup, and the `.tmp`/`.broken-*` files the app writes are all listed in `.gitignore`, so a local copy is never committed. If the file is missing, the app recreates it with the sample portfolios on first run, which is why the repository ships without one.
 
 ## Build and test
 
@@ -86,7 +88,7 @@ The engine layer has a small console test harness that needs no network and no W
 test.cmd
 ```
 
-It compiles `tests\TestHarness.cs` together with the engine sources into `tests\bin\PortfolioBacktester.Tests.exe` and runs deterministic synthetic-price checks:
+It compiles `tests\TestHarness.cs` together with the engine sources into `tests\bin\PortfolioSimulator.Tests.exe` and runs deterministic synthetic-price checks:
 
 - forward-fill on the union of the holdings' trading calendars
 - rebalance-at-the-close-of-the-first-trading-day semantics for daily, monthly, quarterly, annual, and buy-and-hold
@@ -127,10 +129,10 @@ Build with the .NET Framework compiler:
 
 ```bat
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -target:winexe -platform:anycpu ^
-  -win32icon:app.ico -out:PortfolioBacktester.exe ^
+  -win32icon:app.ico -out:PortfolioSimulator.exe ^
   -reference:System.dll -reference:System.Core.dll -reference:System.Drawing.dll ^
   -reference:System.Windows.Forms.dll -reference:System.Windows.Forms.DataVisualization.dll ^
   -reference:System.Web.Extensions.dll -reference:System.Net.dll ^
   Program.cs Models.cs DataStore.cs MarketDataService.cs BacktestEngine.cs ^
-  OptimizationEngine.cs UiControls.cs OptimizeForm.cs MainForm.cs
+  OptimizationEngine.cs PortfolioSimulator.cs UiControls.cs OptimizeForm.cs MainForm.cs
 ```

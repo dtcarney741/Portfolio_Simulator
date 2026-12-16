@@ -2,7 +2,7 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace PortfolioBacktester
+namespace PortfolioSimulator
 {
     public class CardPanel : Panel
     {

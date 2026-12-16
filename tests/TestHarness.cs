@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
-using PortfolioBacktester;
+using PortfolioSimulator;
 
 // Console test harness for the pure engine layer (no WinForms, no network).
 // Run it with test.cmd from the repository root.

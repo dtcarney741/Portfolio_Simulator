@@ -1,5 +1,5 @@
 @echo off
-rem Builds the release PortfolioBacktester.exe with the .NET Framework compiler.
+rem Builds the release PortfolioSimulator.exe with the .NET Framework compiler.
 rem Usage: build.cmd   (run from this folder, or double-click it)
 setlocal
 cd /d "%~dp0"
@@ -22,7 +22,7 @@ if not exist "%CSC%" (
   exit /b 1
 )
 
-"%CSC%" -nologo -target:winexe -platform:anycpu -optimize+ -win32icon:app.ico -out:PortfolioBacktester.exe ^
+"%CSC%" -nologo -target:winexe -platform:anycpu -optimize+ -win32icon:app.ico -out:PortfolioSimulator.exe ^
   -reference:System.dll -reference:System.Core.dll -reference:System.Drawing.dll ^
   -reference:System.Windows.Forms.dll -reference:System.Windows.Forms.DataVisualization.dll ^
   -reference:System.Web.Extensions.dll -reference:System.Net.dll ^
@@ -33,5 +33,5 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo Built PortfolioBacktester.exe
+echo Built PortfolioSimulator.exe
 exit /b 0

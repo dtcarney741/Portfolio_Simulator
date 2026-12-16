@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 
-namespace PortfolioBacktester
+namespace PortfolioSimulator
 {
     public class MainForm : Form
     {
@@ -91,7 +91,7 @@ namespace PortfolioBacktester
             _market = new MarketDataService(_store.CacheFolder);
             _lastResults = new List<PortfolioResult>();
 
-            Text = "Portfolio Backtester";
+            Text = "Portfolio Simulator";
             try
             {
                 Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
@@ -176,7 +176,7 @@ namespace PortfolioBacktester
             titles.Margin = new Padding(0);
             layout.Controls.Add(titles, 0, 0);
 
-            Label title = Ui.Label("Portfolio Backtester", 19f, FontStyle.Bold, Color.White);
+            Label title = Ui.Label("Portfolio Simulator", 19f, FontStyle.Bold, Color.White);
             title.Location = new Point(0, 15);
             titles.Controls.Add(title);
 
@@ -1409,7 +1409,7 @@ namespace PortfolioBacktester
             catch (Exception ex)
             {
                 MessageBox.Show("Could not save the new portfolio.\n\n" + ex.Message,
-                    "Portfolio Backtester", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Portfolio Simulator", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -1458,7 +1458,7 @@ namespace PortfolioBacktester
             catch (Exception ex)
             {
                 MessageBox.Show("Could not delete the portfolio.\n\n" + ex.Message,
-                    "Portfolio Backtester", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Portfolio Simulator", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -1508,7 +1508,7 @@ namespace PortfolioBacktester
             catch (Exception ex)
             {
                 MessageBox.Show("Could not save the portfolio.\n\n" + ex.Message,
-                    "Portfolio Backtester", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Portfolio Simulator", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
@@ -1877,7 +1877,7 @@ namespace PortfolioBacktester
             catch (Exception ex)
             {
                 MessageBox.Show("Could not save the new scenario.\n\n" + ex.Message,
-                    "Portfolio Backtester", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Portfolio Simulator", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -1930,7 +1930,7 @@ namespace PortfolioBacktester
             catch (Exception ex)
             {
                 MessageBox.Show("Could not delete the scenario.\n\n" + ex.Message,
-                    "Portfolio Backtester", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Portfolio Simulator", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -1984,7 +1984,7 @@ namespace PortfolioBacktester
             catch (Exception ex)
             {
                 MessageBox.Show("Could not save the scenario.\n\n" + ex.Message,
-                    "Portfolio Backtester", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Portfolio Simulator", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
@@ -2317,7 +2317,7 @@ namespace PortfolioBacktester
                 if (request == null || request.ShowSummary)
                 {
                     MessageBox.Show("The optimization could not be completed.\n\n" + ex.Message,
-                        "Portfolio Backtester", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        "Portfolio Simulator", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             finally
@@ -2589,7 +2589,7 @@ namespace PortfolioBacktester
             {
                 SetStatus("Backtest failed: " + ex.Message, true);
                 MessageBox.Show("The backtest could not be completed.\n\n" + ex.Message,
-                    "Portfolio Backtester", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Portfolio Simulator", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -2919,7 +2919,7 @@ namespace PortfolioBacktester
                 try
                 {
                     StringBuilder csv = new StringBuilder();
-                    csv.AppendLine("Portfolio Backtester");
+                    csv.AppendLine("Portfolio Simulator");
                     csv.AppendLine("Scenario," + Csv(scenarioName));
                     csv.AppendLine("Requested start," + Csv(_lastScenario.Start.ToString("yyyy-MM-dd")));
                     csv.AppendLine("Requested end," + Csv(_lastScenario.End.ToString("yyyy-MM-dd")));
@@ -3088,7 +3088,7 @@ namespace PortfolioBacktester
             catch (Exception ex)
             {
                 MessageBox.Show("Could not save your settings on exit.\n\n" + ex.Message,
-                    "Portfolio Backtester", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Portfolio Simulator", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 e.Cancel = true;
                 _closing = false;
             }

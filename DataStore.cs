@@ -5,7 +5,7 @@ using System.Text;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-namespace PortfolioBacktester
+namespace PortfolioSimulator
 {
     public class DataStore
     {
@@ -15,12 +15,12 @@ namespace PortfolioBacktester
 
         public DataStore()
         {
-            string overrideFolder = Environment.GetEnvironmentVariable("PORTFOLIO_BACKTESTER_DATA");
+            string overrideFolder = Environment.GetEnvironmentVariable("PORTFOLIO_SIMULATOR_DATA");
             DataFolder = !string.IsNullOrWhiteSpace(overrideFolder)
                 ? overrideFolder
                 : Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                    "PortfolioBacktester");
+                    "PortfolioSimulator");
             DataFile = Path.Combine(DataFolder, "data.json");
             CacheFolder = Path.Combine(DataFolder, "cache");
 
@@ -102,7 +102,7 @@ namespace PortfolioBacktester
                     "Your saved portfolios could not be loaded, so the app started with the sample data.\n\n" +
                     "A backup of the old file was kept at:\n" + backup +
                     "\n\nDetails: " + ex.Message,
-                    "Portfolio Backtester",
+                    "Portfolio Simulator",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
 

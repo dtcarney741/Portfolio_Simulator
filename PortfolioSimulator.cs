@@ -1,6 +1,6 @@
 using System;
 
-namespace PortfolioBacktester
+namespace PortfolioSimulator
 {
     /// <summary>
     /// Everything one portfolio simulation needs: a shared trading calendar, one

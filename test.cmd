@@ -23,7 +23,7 @@ if not exist "%CSC%" (
 
 if not exist "tests\bin" mkdir "tests\bin"
 
-"%CSC%" -nologo -target:exe -platform:anycpu -optimize- -out:tests\bin\PortfolioBacktester.Tests.exe ^
+"%CSC%" -nologo -target:exe -platform:anycpu -optimize- -out:tests\bin\PortfolioSimulator.Tests.exe ^
   -reference:System.dll -reference:System.Core.dll ^
   Models.cs BacktestEngine.cs OptimizationEngine.cs PortfolioSimulator.cs tests\TestHarness.cs
 if errorlevel 1 (
@@ -31,7 +31,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-tests\bin\PortfolioBacktester.Tests.exe
+tests\bin\PortfolioSimulator.Tests.exe
 set "RESULT=%ERRORLEVEL%"
 echo.
 if "%RESULT%"=="0" (echo Tests passed.) else (echo Tests failed.)

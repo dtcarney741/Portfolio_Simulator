@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 
-namespace PortfolioBacktester
+namespace PortfolioSimulator
 {
     public enum OptimizationObjective
     {

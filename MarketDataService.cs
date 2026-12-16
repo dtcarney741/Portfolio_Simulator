@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 
-namespace PortfolioBacktester
+namespace PortfolioSimulator
 {
     public class MarketDataService
     {
@@ -380,7 +380,7 @@ namespace PortfolioBacktester
             try
             {
                 string[] lines = File.ReadAllLines(path, Encoding.UTF8);
-                if (lines.Length < 3 || !lines[0].StartsWith("PortfolioBacktesterPriceCache"))
+                if (lines.Length < 3 || !lines[0].StartsWith("PortfolioSimulatorPriceCache"))
                 {
                     return null;
                 }
@@ -432,7 +432,7 @@ namespace PortfolioBacktester
             try
             {
                 StringBuilder builder = new StringBuilder();
-                builder.AppendLine("PortfolioBacktesterPriceCache v1");
+                builder.AppendLine("PortfolioSimulatorPriceCache v1");
                 builder.AppendLine(series.FetchedAt.Ticks.ToString(CultureInfo.InvariantCulture));
                 builder.AppendLine(series.Name.Replace("\r", " ").Replace("\n", " "));
 
