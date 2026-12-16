@@ -1,0 +1,10 @@
+# Build outputs
+*.exe
+tests/bin/
+
+# User data — the app stores live data in %APPDATA%\PortfolioBacktester;
+# the copy next to the source is personal and must not be committed.
+data.json
+
+# Market data disk cache
+cache/
